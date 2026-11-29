@@ -1,0 +1,21 @@
+{
+  "targets": {
+    "touch": { "depth": 4, "actions": ["tap", "back"] },
+    "keys": { "depth": 2, "actions": ["next", "enter", "back"] },
+    "voice": { "depth": 3, "actions": ["choose", "confirm", "back"] }
+  },
+  "conditions": [
+    { "id": "both", "awake": true, "occupied": true },
+    { "id": "study-only", "awake": false, "occupied": true }
+  ],
+  "events": [],
+  "controls": [],
+  "routes": [
+    { "id": "home", "next": ["living", "study", "cellar"] },
+    { "id": "living", "return": "home", "condition": "awake" },
+    { "id": "inner", "return": "living", "condition": "awake" },
+    { "id": "core", "return": "inner", "condition": "awake" },
+    { "id": "study", "return": "home", "condition": "occupied" },
+    { "id": "cellar", "return": "home", "condition": "occupied" }
+  ]
+}

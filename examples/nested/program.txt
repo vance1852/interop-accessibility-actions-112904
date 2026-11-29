@@ -1,0 +1,14 @@
+panel home {
+ group living when awake {
+   item light; confirm close
+   item lamp; instant brighten
+   group inner when awake {
+     item shelf; instant open
+   }
+ }
+ group study when occupied {
+   item light; instant open
+ }
+ back returns to home
+ on voice confirm bind focused
+}
